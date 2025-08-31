@@ -1,0 +1,28 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: esquina_devoto
+    ports:
+      - "65432:5432"   # host:container (PUERTO ALTO para evitar choques)
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # Opcional: pgAdmin en puerto alto también
+  pgadmin:
+    image: dpage/pgadmin4:8.12
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@local.test
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "46000:80"
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

@@ -1,0 +1,10 @@
+{
+  "name": "@esquina-devoto/api-client",
+  "version": "0.1.0",
+  "main": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "ky": "^1.2.4"
+  }
+}

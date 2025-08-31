@@ -1,0 +1,10 @@
+{
+  "name": "@esquina-devoto/types",
+  "version": "0.1.0",
+  "main": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}
